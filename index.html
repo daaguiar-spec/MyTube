@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CasuloPlay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b1422">
-<meta name="mt-build" content="20261128111737">
+<meta name="mt-build" content="20261128144220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -102,6 +102,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .memg button.up{background:var(--card);outline:2px solid #33496b}.memg button.up i{color:var(--acc)}
 .memg button.ok{outline:2px solid var(--acc)}
 @media(prefers-reduced-motion:reduce){.memg button{transition:none}}
+.ms button{position:relative}.ownb{position:absolute;top:10px;right:12px;background:var(--acc);color:#1a1300;font-style:normal;font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px}
 #hello{display:none;align-items:center;gap:14px;padding:14px max(4vw,14px) 0}
 #hello img,#hello>i{width:68px;height:68px;border-radius:50%;border:3px solid var(--acc);object-fit:cover;flex:none;background:#185FA5}
 #hello>i{display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
@@ -449,6 +450,11 @@ let toastT;function toast(t,ico){$('toast').innerHTML=`<i class="ti ti-${ico||th
 let done=load('mt_done',[]);
 let missDone=load('mt_missions',{});
 const MISSIONS=[
+ {id:'lua',own:true,src:'videos/lua-fases.mp4',poster:'videos/lua-fases.jpg',ico:'moon',t:'Fases da Lua',sub:'Vídeo CasuloPlay',kw:/(?!)/,
+  q:[['Por que a Lua brilha no céu?',['Ela tem luz própria','Ela reflete a luz do Sol','Ela é uma estrela'],1],
+     ['Quanto tempo dura o ciclo completo das fases da Lua?',['Cerca de 7 dias','Cerca de 29 dias e meio','Cerca de 1 ano'],1],
+     ['O que causa as fases da Lua?',['A sombra da Terra','A posição da Lua em volta da Terra','As nuvens'],1]],
+  d:'Observe a Lua por 7 noites seguidas e desenhe a forma dela a cada dia. Ela cresceu ou diminuiu?'},
  {id:'vulcoes',q2:'vulcões para crianças',ico:'flame',t:'Vulcões',sub:'A Terra por dentro',kw:/\b(vulca|vulco|lava\b|magma|erupc|terremoto|placas tectonicas)/,
   q:[['Como se chama o magma quando chega à superfície?',['Lava','Rocha','Cinza'],0],
      ['Qual é o maior vulcão conhecido do Sistema Solar?',['Monte Fuji','Monte Olimpo, em Marte','Vesúvio'],1],
@@ -593,18 +599,32 @@ function missVideoOld(m){
   return [...allVids().values()].find(v=>learn.has(v.id)&&ok(v)&&m.kw.test(norm(v.title)))}
 function missionsView(){
   $('grid').className='';const n=Object.keys(missDone).length;
-  const av=MISSIONS.filter(m=>missVideo(m)),lock=MISSIONS.filter(m=>!missVideo(m));
+  const av=MISSIONS.filter(m=>m.own||missVideo(m)),lock=MISSIONS.filter(m=>!m.own&&!missVideo(m));
   $('grid').innerHTML=`<div style="grid-column:1/-1"><div class="sec"><h3>Missões</h3><small class="hint">${n} concluídas</small></div>
   <div class="ms"><button id="qzOpen" style="outline:2px solid var(--acc)"><i class="ti ti-bolt"></i><span><b>Quiz relâmpago</b><small>10 perguntas em 60 segundos</small></span></button><button id="memOpen" style="outline:2px solid var(--acc)"><i class="ti ti-cards"></i><span><b>Jogo da memória</b><small>9 temas para aprender</small></span></button><button id="stOpen" style="outline:2px solid var(--acc)"><i class="ti ti-book"></i><span><b>Histórias de escolha</b><small>Você decide o final</small></span></button></div>
   ${av.length?`<p class="hint" style="padding:0 max(4vw,14px);margin:0 0 12px">Assista, conte o que aprendeu e faça o desafio. Ganhe medalhas, pontos e minutos bônus.</p>
-  <div class="ms">${av.map(m=>`<button data-mi="${m.id}" class="${missDone[m.id]?'ok':''}"><i class="ti ti-${m.ico}"></i><span><b>${esc(m.t)}</b><small>${missDone[m.id]?'Concluída':esc(m.sub)}</small></span></button>`).join('')}</div>`
+  <div class="ms">${av.map(m=>`<button data-mi="${m.id}" class="${missDone[m.id]?'ok':''}"><i class="ti ti-${m.ico}"></i><span><b>${esc(m.t)}</b><small>${missDone[m.id]?'Concluída':esc(m.sub)}</small></span>${m.own?'<em class="ownb">Novo</em>':''}</button>`).join('')}</div>`
   :`<p class="hint" style="padding:0 max(4vw,14px)">Nenhuma missão liberada ainda. As missões aparecem quando há vídeos sobre o tema nos canais de aprendizado aprovados.</p>`}
   ${lock.length?`<div class="sec"><h3 style="font-size:16px;color:var(--mut)">Bloqueadas</h3></div>
   <div class="ms">${lock.map(m=>`<button disabled style="opacity:.5;cursor:default"><i class="ti ti-lock" style="color:var(--mut)"></i><span><b>${esc(m.t)}</b><small>Precisa de um canal sobre ${esc(m.t.toLowerCase())}</small></span></button>`).join('')}</div>
   <p class="hint" style="padding:0 max(4vw,14px)">Para liberar, um responsável aprova em “Pais” um canal de aprendizado que fale desses temas, ou ativa a busca em todo o YouTube (com SafeSearch).</p>`:''}</div>`;
 }
+let ownW=load('mt_ownw',{});
+function ownMissionView(m){
+  $('grid').className='';
+  $('grid').innerHTML=`<div style="grid-column:1/-1" class="mi">
+   <button id="miBack" style="margin:14px 0 4px;background:none;padding:0;color:var(--mut)"><i class="ti ti-arrow-left"></i> Missões</button>
+   <h2 style="margin:4px 0 4px;font-size:28px"><i class="ti ti-${m.ico}" style="color:var(--acc)"></i> ${esc(m.t)}</h2>
+   <h4>1. Assista ao vídeo</h4><video id="ownV" src="${esc(m.src)}" poster="${esc(m.poster)}" controls playsinline preload="metadata" style="width:100%;max-width:640px;border-radius:14px;background:#000"></video>
+   <p class="hint" id="ownSt">${ownW[m.id]?'Vídeo assistido ✓':'Assista até o fim para liberar a missão.'}</p>
+   <h4>2. Responda</h4><p class="hint" style="margin-top:-4px">As respostas estão no vídeo.</p>${m.q.map((q,qi)=>`<div class="qz" data-q="${qi}"><p>${esc(q[0])}</p>${q[1].map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}">${esc(o)}</label>`).join('')}</div>`).join('')}
+   <h4>3. Desafio em casa</h4><div class="dc"><p style="margin:0 0 10px">${esc(m.d)}</p><label class="chk" style="margin:0"><input type="checkbox" id="miDone"> Fiz o desafio!</label></div>
+   <p class="hint" id="miMsg"></p>
+   <div class="row"><button class="pri" id="miOk" data-id="${m.id}">${missDone[m.id]?'Missão já concluída':'Concluir missão'}</button></div></div>`;
+  const v=$('ownV');v.addEventListener('timeupdate',()=>{if(!ownW[m.id]&&v.duration&&v.currentTime>=v.duration*0.9){ownW[m.id]=true;save('mt_ownw',ownW);$('ownSt').textContent='Vídeo assistido ✓'}});
+}
 function missionView(id){
-  const m=MISSIONS.find(x=>x.id===id);if(!m)return;const v=missVideo(m);if(!v){missionsView();return}
+  const m=MISSIONS.find(x=>x.id===id);if(!m)return;if(m.own){ownMissionView(m);return}const v=missVideo(m);if(!v){missionsView();return}
   $('grid').className='';
   $('grid').innerHTML=`<div style="grid-column:1/-1" class="mi">
    <button id="miBack" style="margin:14px 0 4px;background:none;padding:0;color:var(--mut)"><i class="ti ti-arrow-left"></i> Missões</button>
@@ -618,7 +638,23 @@ function missionView(id){
    <div class="row"><button class="pri" id="miOk" data-id="${m.id}">${missDone[m.id]?'Missão já concluída':'Concluir missão'}</button></div></div>`;
 }
 function missionDone(id){
-  const m=MISSIONS.find(x=>x.id===id);const vv=missVideo(m);
+  const m=MISSIONS.find(x=>x.id===id);
+  if(m.own){
+    if(!ownW[id]){$('miMsg').textContent='Primeiro assista ao vídeo até o fim.';return}
+    let right=0,all=true;
+    m.q.forEach((q,qi)=>{const sel=document.querySelector(`input[name=q${qi}]:checked`);const box=document.querySelector(`.qz[data-q="${qi}"]`);
+      box.querySelectorAll('label').forEach(l=>l.classList.remove('right','wrong'));
+      if(!sel){all=false;return}const ok2=+sel.value===q[2];if(ok2)right++;sel.closest('label').classList.add(ok2?'right':'wrong')});
+    if(!all){$('miMsg').textContent='Responda as 3 perguntas.';return}
+    if(right<2){$('miMsg').textContent='Você acertou '+right+' de 3. Assista ao vídeo de novo e tente outra vez!';return}
+    if(!$('miDone').checked){$('miMsg').textContent='Falta fazer o desafio em casa e marcar “Fiz o desafio!”.';return}
+    if(missDone[id]){$('miMsg').textContent='Você já tinha concluído esta missão. Mandou bem de novo!';return}
+    missDone[id]={ts:Date.now(),score:right,v:m.t};save('mt_missions',missDone);
+    let msg='Missão concluída! '+right+'/3 acertos.';
+    if(lim()&&(used.b||0)<30){usedNow();used.b=(used.b||0)+5;save('mt_used',used);msg+=' +5 min de bônus!';showLeft()}
+    toast(msg,'target-arrow');checkMedals();missionsView();return;
+  }
+  const vv=missVideo(m);
   if(vv&&!done.some(x=>x.id===vv.id)&&!(prog[vv.id]&&prog[vv.id].d&&prog[vv.id].t>=prog[vv.id].d*0.9)){$('miMsg').textContent='Primeiro assista ao vídeo até o fim.';return}
   const r1=$('mr1').value.trim(),r2=$('mr2').value.trim();
   if(r1.length<10||r2.length<10){$('miMsg').textContent='Escreva um pouco mais nas duas respostas.';return}
@@ -750,7 +786,7 @@ function quizEnd(){
 }
 function renderHist(){
   const rf=Object.entries(missDone).sort((a,b)=>b[1].ts-a[1].ts);
-  $('cRef').innerHTML=rf.length?rf.map(([id,r])=>{const m=MISSIONS.find(x=>x.id===id)||{t:id};return `<div><b>${esc(m.t)}</b>${r.r1?`<small>Mais interessante: ${esc(r.r1)}</small><small>Para um amigo: ${esc(r.r2)}</small>`:''}<small>${new Date(r.ts).toLocaleDateString('pt-BR')}</small></div>`}).join(''):'<p class="hint">Nenhuma missão concluída ainda.</p>';
+  $('cRef').innerHTML=rf.length?rf.map(([id,r])=>{const m=MISSIONS.find(x=>x.id===id)||{t:id};return `<div><b>${esc(m.t)}</b>${r.score!=null&&!r.r1?`<small>Acertou ${r.score} de 3 perguntas</small>`:''}${r.r1?`<small>Mais interessante: ${esc(r.r1)}</small><small>Para um amigo: ${esc(r.r2)}</small>`:''}<small>${new Date(r.ts).toLocaleDateString('pt-BR')}</small></div>`}).join(''):'<p class="hint">Nenhuma missão concluída ainda.</p>';
   const fmtT=ts=>new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
   $('cHist').innerHTML=hist.length?hist.slice(0,80).map(h=>`<div><a href="https://www.youtube.com/watch?v=${esc(h.id)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(h.t)}</a><small>${esc(h.c)} · ${fmtT(h.ts)}</small></div>`).join(''):'<p class="hint">Nada assistido ainda.</p>';
   $('cUsed').textContent='Assistido hoje: '+Math.round(usedNow()/60)+' min · Missões concluídas: '+Object.keys(missDone).length+' de '+MISSIONS.length;

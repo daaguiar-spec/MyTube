@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CasuloPlay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b1422">
-<meta name="mt-build" content="20261128144220">
+<meta name="mt-build" content="20261128144939">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -615,7 +615,7 @@ function ownMissionView(m){
   $('grid').innerHTML=`<div style="grid-column:1/-1" class="mi">
    <button id="miBack" style="margin:14px 0 4px;background:none;padding:0;color:var(--mut)"><i class="ti ti-arrow-left"></i> Missões</button>
    <h2 style="margin:4px 0 4px;font-size:28px"><i class="ti ti-${m.ico}" style="color:var(--acc)"></i> ${esc(m.t)}</h2>
-   <h4>1. Assista ao vídeo</h4><video id="ownV" src="${esc(m.src)}" poster="${esc(m.poster)}" controls playsinline preload="metadata" style="width:100%;max-width:640px;border-radius:14px;background:#000"></video>
+   <h4>1. Assista ao vídeo</h4><video id="ownV" src="${esc(m.src)}" poster="${esc(m.poster)}" controls playsinline preload="metadata" style="width:100%;max-width:380px;aspect-ratio:9/16;display:block;margin:0 auto;border-radius:18px;background:#000"></video>
    <p class="hint" id="ownSt">${ownW[m.id]?'Vídeo assistido ✓':'Assista até o fim para liberar a missão.'}</p>
    <h4>2. Responda</h4><p class="hint" style="margin-top:-4px">As respostas estão no vídeo.</p>${m.q.map((q,qi)=>`<div class="qz" data-q="${qi}"><p>${esc(q[0])}</p>${q[1].map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}">${esc(o)}</label>`).join('')}</div>`).join('')}
    <h4>3. Desafio em casa</h4><div class="dc"><p style="margin:0 0 10px">${esc(m.d)}</p><label class="chk" style="margin:0"><input type="checkbox" id="miDone"> Fiz o desafio!</label></div>

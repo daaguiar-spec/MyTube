@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CasuloPlay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b1422">
-<meta name="mt-build" content="20261129221605">
+<meta name="mt-build" content="20261129223258">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -622,7 +622,7 @@ function missionsView(){
   $('grid').className='';const n=Object.keys(missDone).length;
   const av=MISSIONS.filter(m=>m.own||missVideo(m)),lock=MISSIONS.filter(m=>!m.own&&!missVideo(m));
   $('grid').innerHTML=`<div style="grid-column:1/-1"><div class="sec"><h3>Missões</h3><small class="hint">${n} concluídas</small></div>
-  <div class="ms"><button id="qzOpen" style="outline:2px solid var(--acc)"><i class="ti ti-bolt"></i><span><b>Quiz relâmpago</b><small>10 perguntas em 60 segundos</small></span></button><button id="famOpen" style="outline:2px solid var(--acc)"><i class="ti ti-users-group"></i><span><b>Modo Família</b><small>Jogos para jogar juntos na TV</small></span></button><button id="memOpen" style="outline:2px solid var(--acc)"><i class="ti ti-cards"></i><span><b>Jogo da memória</b><small>9 temas para aprender</small></span></button><button id="stOpen" style="outline:2px solid var(--acc)"><i class="ti ti-book"></i><span><b>Histórias de escolha</b><small>Você decide o final</small></span></button></div>
+  <div class="ms" style="margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.12)"><button id="famOpen" style="outline:2px solid var(--acc)"><i class="ti ti-users-group"></i><span><b>Modo Família</b><small>Jogos para jogar juntos na TV</small></span></button></div><div class="ms"><button id="qzOpen" style="outline:2px solid var(--acc)"><i class="ti ti-bolt"></i><span><b>Quiz relâmpago</b><small>10 perguntas em 60 segundos</small></span></button><button id="memOpen" style="outline:2px solid var(--acc)"><i class="ti ti-cards"></i><span><b>Jogo da memória</b><small>9 temas para aprender</small></span></button><button id="stOpen" style="outline:2px solid var(--acc)"><i class="ti ti-book"></i><span><b>Histórias de escolha</b><small>Você decide o final</small></span></button></div>
   ${av.length?`<p class="hint" style="padding:0 max(4vw,14px);margin:0 0 12px">Assista, conte o que aprendeu e faça o desafio. Ganhe medalhas, pontos e minutos bônus.</p>
   <div class="ms">${av.map(m=>`<button data-mi="${m.id}" class="${missDone[m.id]?'ok':''}"><i class="ti ti-${m.ico}"></i><span><b>${esc(m.t)}</b><small>${missDone[m.id]?'Concluída':esc(m.sub)}</small></span>${m.own?'<em class="ownb">Novo</em>':''}</button>`).join('')}</div>`
   :`<p class="hint" style="padding:0 max(4vw,14px)">Nenhuma missão liberada ainda. As missões aparecem quando há vídeos sobre o tema nos canais de aprendizado aprovados.</p>`}

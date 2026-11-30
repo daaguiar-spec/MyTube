@@ -1,28 +1,172 @@
-{"diga":[
- {"p":"Diga um planeta do Sistema Solar","ico":"planet","a":"Saturno","f":"Tem os anéis mais famosos do Sistema Solar.","o":"Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno"},
- {"p":"Diga um animal da Amazônia","ico":"paw","a":"Boto-cor-de-rosa","f":"É um golfinho que vive em rios.","o":"Onça-pintada, arara, preguiça, sucuri, peixe-boi, macaco-aranha"},
- {"p":"Diga uma capital do Nordeste","ico":"building-skyscraper","a":"Salvador","f":"Foi a primeira capital do Brasil.","o":"Salvador, Fortaleza, Recife, São Luís, Teresina, Natal, João Pessoa, Maceió e Aracaju"},
- {"p":"Diga um osso do corpo","ico":"bone","a":"Fêmur","f":"É o maior osso do corpo humano, fica na coxa.","o":"Crânio, costela, tíbia, úmero, rádio, vértebras, clavícula"},
- {"p":"Diga um país da América do Sul","ico":"world","a":"Argentina","f":"Vizinha do Brasil, a capital é Buenos Aires.","o":"Chile, Peru, Uruguai, Paraguai, Bolívia, Colômbia, Venezuela, Equador, Guiana, Suriname"},
- {"p":"Diga um instrumento musical","ico":"music","a":"Violão","f":"O violão tradicional tem 6 cordas.","o":"Piano, bateria, flauta, violino, guitarra, pandeiro, cavaquinho"},
- {"p":"Diga um continente","ico":"world","a":"Ásia","f":"É o maior continente do planeta.","o":"Ásia, África, América, Europa, Oceania e Antártida"},
- {"p":"Diga uma fonte de energia renovável","ico":"sun","a":"Energia solar","f":"Transforma a luz do Sol em eletricidade.","o":"Eólica (vento), hidrelétrica (água), biomassa"},
- {"p":"Diga um animal que bota ovos","ico":"egg","a":"Galinha","f":"Curiosidade: o ornitorrinco é um mamífero que também bota ovos!","o":"Tartaruga, cobra, jacaré, sapo, peixes, avestruz"},
- {"p":"Diga um órgão do corpo humano","ico":"heart","a":"Coração","f":"Bate mais de 100 mil vezes por dia.","o":"Cérebro, pulmões, fígado, estômago, rins, pele"},
- {"p":"Diga uma cor do arco-íris","ico":"rainbow","a":"Vermelho","f":"Tradicionalmente, o arco-íris é dividido em 7 cores.","o":"Vermelho, laranja, amarelo, verde, azul, anil e violeta"},
- {"p":"Diga um meio de transporte","ico":"plane","a":"Avião","f":"Santos Dumont, brasileiro, é um dos pioneiros da aviação.","o":"Carro, ônibus, trem, metrô, barco, bicicleta, navio"}
+{
+"diga": [
+{
+"p": "Diga um planeta do Sistema Solar",
+"ico": "planet",
+"a": "Saturno",
+"f": "Tem os anéis mais famosos do Sistema Solar.",
+"o": "Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno"
+},
+{
+"p": "Diga um animal da Amazônia",
+"ico": "paw",
+"a": "Boto-cor-de-rosa",
+"f": "É um golfinho que vive em rios.",
+"o": "Onça-pintada, arara, preguiça, sucuri, peixe-boi, macaco-aranha"
+},
+{
+"p": "Diga uma capital do Nordeste",
+"ico": "building-skyscraper",
+"a": "Salvador",
+"f": "Foi a primeira capital do Brasil.",
+"o": "Salvador, Fortaleza, Recife, São Luís, Teresina, Natal, João Pessoa, Maceió e Aracaju"
+},
+{
+"p": "Diga um osso do corpo",
+"ico": "bone",
+"a": "Fêmur",
+"f": "É o maior osso do corpo humano, fica na coxa.",
+"o": "Crânio, costela, tíbia, úmero, rádio, vértebras, clavícula"
+},
+{
+"p": "Diga um país da América do Sul",
+"ico": "world",
+"a": "Argentina",
+"f": "Vizinha do Brasil, a capital é Buenos Aires.",
+"o": "Chile, Peru, Uruguai, Paraguai, Bolívia, Colômbia, Venezuela, Equador, Guiana, Suriname"
+},
+{
+"p": "Diga um instrumento musical",
+"ico": "music",
+"a": "Violão",
+"f": "O violão tradicional tem 6 cordas.",
+"o": "Piano, bateria, flauta, violino, guitarra, pandeiro, cavaquinho"
+},
+{
+"p": "Diga um continente",
+"ico": "world",
+"a": "Ásia",
+"f": "É o maior continente do planeta.",
+"o": "Ásia, África, América, Europa, Oceania e Antártida"
+},
+{
+"p": "Diga uma fonte de energia renovável",
+"ico": "sun",
+"a": "Energia solar",
+"f": "Transforma a luz do Sol em eletricidade.",
+"o": "Eólica (vento), hidrelétrica (água), biomassa"
+},
+{
+"p": "Diga um animal que bota ovos",
+"ico": "egg",
+"a": "Galinha",
+"f": "Curiosidade: o ornitorrinco é um mamífero que também bota ovos!",
+"o": "Tartaruga, cobra, jacaré, sapo, peixes, avestruz"
+},
+{
+"p": "Diga um órgão do corpo humano",
+"ico": "heart",
+"a": "Coração",
+"f": "Bate mais de 100 mil vezes por dia.",
+"o": "Cérebro, pulmões, fígado, estômago, rins, pele"
+},
+{
+"p": "Diga uma cor do arco-íris",
+"ico": "rainbow",
+"a": "Vermelho",
+"f": "Tradicionalmente, o arco-íris é dividido em 7 cores.",
+"o": "Vermelho, laranja, amarelo, verde, azul, anil e violeta"
+},
+{
+"p": "Diga um meio de transporte",
+"ico": "plane",
+"a": "Avião",
+"f": "Santos Dumont, brasileiro, é um dos pioneiros da aviação.",
+"o": "Carro, ônibus, trem, metrô, barco, bicicleta, navio"
+}
 ],
-"vm":[
- {"s":"O polvo tem três corações.","v":true,"e":"Dois bombeiam sangue para as brânquias e um para o resto do corpo."},
- {"s":"Um raio nunca cai duas vezes no mesmo lugar.","v":false,"e":"Cai, sim! Prédios altos e para-raios são atingidos muitas vezes."},
- {"s":"O Sol é uma estrela.","v":true,"e":"É a estrela mais próxima da Terra."},
- {"s":"Avestruzes enterram a cabeça na areia quando têm medo.","v":false,"e":"É um mito. Elas abaixam a cabeça para cuidar dos ovos ou se esconder deitadas."},
- {"s":"A Grande Muralha da China pode ser vista da Lua a olho nu.","v":false,"e":"De tão longe, ela é estreita demais para ser vista."},
- {"s":"Morcegos são cegos.","v":false,"e":"Eles enxergam. Muitos também usam ecos de sons para se localizar."},
- {"s":"A água ferve a 100 °C ao nível do mar.","v":true,"e":"Em lugares muito altos, ela ferve a uma temperatura menor."},
- {"s":"Tubarões são mamíferos.","v":false,"e":"Tubarões são peixes. Baleias e golfinhos é que são mamíferos."},
- {"s":"As plantas produzem oxigênio.","v":true,"e":"Elas fazem isso na fotossíntese, usando luz, água e gás carbônico."},
- {"s":"O Brasil tem 26 estados e o Distrito Federal.","v":true,"e":"O Distrito Federal é onde fica Brasília, a capital."},
- {"s":"Peixinhos-dourados só lembram das coisas por 3 segundos.","v":false,"e":"É um mito. Eles conseguem lembrar de coisas por meses."},
- {"s":"Existem mais estrelas no universo do que grãos de areia nas praias da Terra.","v":true,"e":"Os cientistas estimam que sim: o número de estrelas é gigantesco."}
-]}
+"vm": [
+{
+"s": "O polvo tem três corações.",
+"v": true,
+"e": "Dois bombeiam sangue para as brânquias e um para o resto do corpo."
+},
+{
+"s": "Um raio nunca cai duas vezes no mesmo lugar.",
+"v": false,
+"e": "Cai, sim! Prédios altos e para-raios são atingidos muitas vezes."
+},
+{
+"s": "O Sol é uma estrela.",
+"v": true,
+"e": "É a estrela mais próxima da Terra."
+},
+{
+"s": "Avestruzes enterram a cabeça na areia quando têm medo.",
+"v": false,
+"e": "É um mito. Elas abaixam a cabeça para cuidar dos ovos ou se esconder deitadas."
+},
+{
+"s": "A Grande Muralha da China pode ser vista da Lua a olho nu.",
+"v": false,
+"e": "De tão longe, ela é estreita demais para ser vista."
+},
+{
+"s": "Morcegos são cegos.",
+"v": false,
+"e": "Eles enxergam. Muitos também usam ecos de sons para se localizar."
+},
+{
+"s": "A água ferve a 100 °C ao nível do mar.",
+"v": true,
+"e": "Em lugares muito altos, ela ferve a uma temperatura menor."
+},
+{
+"s": "Tubarões são mamíferos.",
+"v": false,
+"e": "Tubarões são peixes. Baleias e golfinhos é que são mamíferos."
+},
+{
+"s": "As plantas produzem oxigênio.",
+"v": true,
+"e": "Elas fazem isso na fotossíntese, usando luz, água e gás carbônico."
+},
+{
+"s": "O Brasil tem 26 estados e o Distrito Federal.",
+"v": true,
+"e": "O Distrito Federal é onde fica Brasília, a capital."
+},
+{
+"s": "Peixinhos-dourados só lembram das coisas por 3 segundos.",
+"v": false,
+"e": "É um mito. Eles conseguem lembrar de coisas por meses."
+},
+{
+"s": "Existem mais estrelas no universo do que grãos de areia nas praias da Terra.",
+"v": true,
+"e": "Os cientistas estimam que sim: o número de estrelas é gigantesco."
+}
+],
+"nunca": [
+"Eu nunca dormi fora de casa.",
+"Eu nunca comi sushi.",
+"Eu nunca vi o mar.",
+"Eu nunca andei de avião.",
+"Eu nunca quebrei um osso.",
+"Eu nunca plantei uma árvore.",
+"Eu nunca fiz um bolo sozinho.",
+"Eu nunca vi uma estrela cadente.",
+"Eu nunca acampei.",
+"Eu nunca andei a cavalo.",
+"Eu nunca ganhei uma medalha.",
+"Eu nunca fui ao zoológico.",
+"Eu nunca esqueci o nome de alguém logo depois de conhecer.",
+"Eu nunca dei risada na hora errada.",
+"Eu nunca cantei no chuveiro.",
+"Eu nunca li um livro inteiro em um dia.",
+"Eu nunca tomei banho de chuva.",
+"Eu nunca vi um eclipse.",
+"Eu nunca fui a um show.",
+"Eu nunca subi numa árvore."
+]
+}

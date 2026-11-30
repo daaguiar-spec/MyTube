@@ -168,5 +168,247 @@
 "Eu nunca vi um eclipse.",
 "Eu nunca fui a um show.",
 "Eu nunca subi numa árvore."
+],
+"quiz": [
+{
+"cat": "Geografia",
+"ico": "world",
+"q": "Qual é a capital da Austrália?",
+"o": [
+"Sydney",
+"Camberra",
+"Melbourne"
+],
+"c": 1,
+"vs": "Camberra foi planejada para ser a capital, assim como Brasília."
+},
+{
+"cat": "Geografia",
+"ico": "world",
+"q": "Qual é o maior oceano do planeta?",
+"o": [
+"Atlântico",
+"Pacífico",
+"Índico"
+],
+"c": 1,
+"vs": "O Pacífico é maior que todos os continentes juntos."
+},
+{
+"cat": "Geografia",
+"ico": "world",
+"q": "Qual rio tem o maior volume de água do mundo?",
+"o": [
+"Nilo",
+"Amazonas",
+"Mississippi"
+],
+"c": 1,
+"vs": "O Amazonas despeja no oceano mais água que qualquer outro rio."
+},
+{
+"cat": "Geografia",
+"ico": "world",
+"q": "Em qual continente fica o Egito?",
+"o": [
+"Ásia",
+"África",
+"Europa"
+],
+"c": 1,
+"vs": "As pirâmides de Gizé têm mais de 4.500 anos."
+},
+{
+"cat": "Geografia",
+"ico": "world",
+"q": "Qual é a língua oficial do Brasil?",
+"o": [
+"Espanhol",
+"Português",
+"Inglês"
+],
+"c": 1,
+"vs": "O Brasil é o país com mais falantes de português do mundo."
+},
+{
+"cat": "Ciência",
+"ico": "planet",
+"q": "Qual é o planeta mais próximo do Sol?",
+"o": [
+"Vênus",
+"Mercúrio",
+"Marte"
+],
+"c": 1,
+"vs": "Mesmo assim, Vênus é mais quente, por causa da atmosfera muito densa."
+},
+{
+"cat": "Ciência",
+"ico": "bug",
+"q": "Quantas patas tem uma aranha?",
+"o": [
+"6",
+"8",
+"10"
+],
+"c": 1,
+"vs": "Por isso aranhas não são insetos: os insetos têm 6 patas."
+},
+{
+"cat": "Ciência",
+"ico": "wind",
+"q": "Que gás precisamos respirar para viver?",
+"o": [
+"Oxigênio",
+"Hélio",
+"Gás carbônico"
+],
+"c": 0,
+"vs": "O ar tem mais nitrogênio que oxigênio: cerca de 78% é nitrogênio."
+},
+{
+"cat": "Ciência",
+"ico": "flower",
+"q": "O que as abelhas produzem?",
+"o": [
+"Leite",
+"Mel",
+"Seda"
+],
+"c": 1,
+"vs": "As abelhas também ajudam as plantas, levando pólen de flor em flor."
+},
+{
+"cat": "Ciência",
+"ico": "droplet",
+"q": "O vapor é a água em qual estado?",
+"o": [
+"Sólido",
+"Líquido",
+"Gasoso"
+],
+"c": 2,
+"vs": "A neblina não é vapor: ela é feita de gotinhas de água líquida."
+},
+{
+"cat": "História",
+"ico": "flag",
+"q": "Quem proclamou a Independência do Brasil?",
+"o": [
+"Dom Pedro I",
+"Tiradentes",
+"Pedro Álvares Cabral"
+],
+"c": 0,
+"vs": "Dom Pedro I era filho do rei de Portugal."
+},
+{
+"cat": "História",
+"ico": "flag",
+"q": "Em que ano a esquadra de Cabral chegou ao Brasil?",
+"o": [
+"1500",
+"1822",
+"1889"
+],
+"c": 0,
+"vs": "Muito antes disso, povos indígenas já viviam aqui."
+},
+{
+"cat": "História",
+"ico": "building-skyscraper",
+"q": "Qual foi a primeira capital do Brasil?",
+"o": [
+"Rio de Janeiro",
+"Salvador",
+"Brasília"
+],
+"c": 1,
+"vs": "Depois vieram o Rio de Janeiro, em 1763, e Brasília, em 1960."
+},
+{
+"cat": "Matemática",
+"ico": "math",
+"q": "Quanto é 9 × 7?",
+"o": [
+"63",
+"56",
+"72"
+],
+"c": 0,
+"vs": "Truque: 9 × 7 = 70 − 7 = 63."
+},
+{
+"cat": "Matemática",
+"ico": "pentagon",
+"q": "Quantos lados tem um pentágono?",
+"o": [
+"5",
+"6",
+"8"
+],
+"c": 0,
+"vs": "“Penta” vem do grego e quer dizer cinco."
+},
+{
+"cat": "Matemática",
+"ico": "clock",
+"q": "Quantos minutos tem um dia?",
+"o": [
+"1.000",
+"1.440",
+"2.400"
+],
+"c": 1,
+"vs": "24 horas × 60 minutos = 1.440 minutos."
+},
+{
+"cat": "Corpo humano",
+"ico": "heartbeat",
+"q": "Qual é o maior órgão do corpo humano?",
+"o": [
+"Pele",
+"Fígado",
+"Cérebro"
+],
+"c": 0,
+"vs": "A pele protege o corpo e ajuda a controlar a temperatura."
+},
+{
+"cat": "Corpo humano",
+"ico": "dental",
+"q": "Quantos dentes de leite as crianças têm?",
+"o": [
+"20",
+"32",
+"40"
+],
+"c": 0,
+"vs": "Os adultos têm até 32 dentes, contando os sisos."
+},
+{
+"cat": "Arte",
+"ico": "palette",
+"q": "Quem pintou a Mona Lisa?",
+"o": [
+"Leonardo da Vinci",
+"Picasso",
+"Van Gogh"
+],
+"c": 0,
+"vs": "O quadro fica no Museu do Louvre, em Paris."
+},
+{
+"cat": "Inglês",
+"ico": "language",
+"q": "Como se diz “gato” em inglês?",
+"o": [
+"Dog",
+"Cat",
+"Bird"
+],
+"c": 1,
+"vs": "O filhote de gato em inglês é “kitten”."
+}
 ]
 }

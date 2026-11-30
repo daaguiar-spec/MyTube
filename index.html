@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CasuloPlay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b1422">
-<meta name="mt-build" content="20261129215033">
+<meta name="mt-build" content="20261129221605">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -115,6 +115,10 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .fam .pl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.fam .pl button{font-size:18px;min-height:52px;padding:0 20px;background:rgba(255,255,255,.15);color:#fff}.fam .pl button.on{background:#2f9e5a}
 .fam .big{font-size:20px;min-height:56px;padding:0 28px}.fam input{font:inherit;font-size:18px;padding:12px 16px;border-radius:12px;border:0;min-width:0;flex:1}
 .fam .tbar2{width:100%;max-width:760px;height:16px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden}.fam .tbar2 i{display:block;height:100%;width:100%;background:#9be15d}
+.fam .qwrap{display:flex;gap:16px;align-items:center;margin-top:14px}.fam .qwrap .qopts{flex:1;margin-top:0}
+.fam .qimg{flex:none;width:clamp(90px,20vw,190px);aspect-ratio:1;border-radius:20px;background:#ffe9d6;border:5px solid #ff7a1a;display:flex;align-items:center;justify-content:center}.fam .qimg i{font-size:clamp(50px,11vw,110px);color:#ff7a1a}
+.fam .vsb{margin-top:16px;background:#1b2d7a;color:#fff;border-radius:16px;padding:12px 16px;text-align:left}.fam .vsb span{display:inline-block;background:#ff7a1a;font-weight:900;padding:2px 12px;border-radius:999px;font-size:14px}.fam .vsb p{margin:6px 0 0;font-size:clamp(17px,2.6vw,22px)}
+@media(max-width:520px){.fam .qwrap{flex-direction:column}}
 .fam .qopts{display:grid;gap:10px;margin-top:14px;text-align:left}.fam .qopts div{display:flex;gap:12px;align-items:center;background:#eef2ff;border-radius:14px;padding:10px 14px;font-size:clamp(18px,3vw,26px);font-weight:700}
 .fam .qopts b{width:40px;height:40px;flex:none;border-radius:50%;background:#9be15d;color:#1b2d7a;display:flex;align-items:center;justify-content:center}
 .fam .qopts .ok{background:#2f9e5a;color:#fff}.fam .qopts .no{opacity:.45}.fam .card.nunca{background:#fff36b}
@@ -772,7 +776,7 @@ function famGo(kind){
   const pl=load('mt_famplayers',['Artur','Papai','Mamãe']);if(!pl.length){famStart();return}
   if(!FAM){famShow('<h2>Carregando…</h2>');setTimeout(()=>famGo(kind),800);return}
   const sh=a=>a.slice().sort(()=>Math.random()-.5);
-  const D=FAM.diga.map(x=>({t:'d',...x})),V=FAM.vm.map(x=>({t:'v',...x})),Q=QZ.map(x=>({t:'q',s:x[0],o:x[1],c:x[2]})),N=(FAM.nunca||[]).map(x=>({t:'n',s:x}));
+  const D=FAM.diga.map(x=>({t:'d',...x})),V=FAM.vm.map(x=>({t:'v',...x})),Q=(FAM.quiz||[]).map(x=>({t:'q',s:x.q,o:x.o,c:x.c,cat:x.cat,ico:x.ico,vs:x.vs})),N=(FAM.nunca||[]).map(x=>({t:'n',s:x}));
   let rs=sh(kind==='diga'?D:kind==='vm'?V:kind==='quiz'?Q:kind==='nunca'?N:[...D,...V,...Q,...N]);
   fg={pl,sc:pl.map(()=>0),rs:rs.slice(0,10),i:0};famRound();
 }
@@ -780,7 +784,7 @@ function famRound(){
   const r=fg.rs[fg.i],n=fg.i+1;let c=10;
   const head=`<div class="top"><button id="famX" class="big" style="background:rgba(255,255,255,.15)"><i class="ti ti-x"></i> Sair</button><span style="font-weight:900">Rodada ${n}/${fg.rs.length}</span></div>`;
   const q=r.t==='d'?`<div class="card"><span class="tag">NÚMERO ${n}</span><h2>${esc(r.p)}.</h2></div>`
-   :r.t==='q'?`<div class="card"><span class="tag">QUIZ</span><h2 style="font-size:clamp(24px,4.5vw,44px)">${esc(r.s)}</h2><div class="qopts">${r.o.map((o,k)=>`<div><b>${'ABC'[k]}</b>${esc(o)}</div>`).join('')}</div></div>`
+   :r.t==='q'?`<div class="card"><span class="tag">${esc(r.cat||'QUIZ')}</span><h2 style="font-size:clamp(24px,4.5vw,44px)">${esc(r.s)}</h2><div class="qwrap"><div class="qimg"><i class="ti ti-${r.ico||'help'}"></i></div><div class="qopts">${r.o.map((o,k)=>`<div><b>${'ABC'[k]}</b>${esc(o)}</div>`).join('')}</div></div></div>`
    :r.t==='n'?`<div class="card nunca"><span class="tag" style="background:#9b5de5">EU JÁ OU EU NUNCA?</span><h2>${esc(r.s)}</h2><div class="vm" style="justify-content:center;margin-top:14px"><span style="background:#2f9e5a;color:#fff">EU JÁ</span><span style="background:#d93b3b;color:#fff">EU NUNCA</span></div></div>`
    :`<div class="card"><span class="tag">VERDADE OU MENTIRA?</span><h2>${esc(r.s)}</h2></div>`;
   famShow(head+q+`<div class="cnt" id="famC">${c}</div><div class="tbar2"><i id="famBar"></i></div>`);requestAnimationFrame(()=>{const b=$('famBar');if(b){b.style.transition='width '+c+'s linear';b.style.width='0%'}});
@@ -789,7 +793,7 @@ function famRound(){
 function famReveal(){
   const r=fg.rs[fg.i],n=fg.i+1;
   const head=`<div class="top"><button id="famX" class="big" style="background:rgba(255,255,255,.15)"><i class="ti ti-x"></i> Sair</button><span style="font-weight:900">Rodada ${n}/${fg.rs.length}</span></div>`;
-  const body=r.t==='q'?`<div class="card"><small style="font-weight:700">${esc(r.s)}</small><div class="qopts">${r.o.map((o,k)=>`<div class="${k===r.c?'ok':'no'}"><b>${'ABC'[k]}</b>${esc(o)}</div>`).join('')}</div></div><p style="font-size:20px;font-weight:900;margin:0">+1 ponto para quem acertou!</p>`
+  const body=r.t==='q'?`<div class="card"><small style="font-weight:700">${esc(r.s)}</small><div class="qwrap"><div class="qimg"><i class="ti ti-${r.ico||'help'}"></i></div><div class="qopts">${r.o.map((o,k)=>`<div class="${k===r.c?'ok':'no'}"><b>${'ABC'[k]}</b>${esc(o)}</div>`).join('')}</div></div>${r.vs?`<div class="vsb"><span>VOCÊ SABIA?</span><p>${esc(r.vs)}</p></div>`:''}</div><p style="font-size:20px;font-weight:900;margin:0">+1 ponto para quem acertou!</p>`
    :r.t==='n'?`<div class="card nunca"><h2 style="font-size:clamp(24px,4.5vw,44px)">${esc(r.s)}</h2><p style="font-size:20px;margin:10px 0 0">Quem já fez isso? Conte como foi!</p></div><p style="font-size:18px;font-weight:900;margin:0">Quem contar uma história ganha 1 ponto.</p>`
    :r.t==='d'?`<div class="card rev"><small style="font-weight:700">Nº ${n} · ${esc(r.p)}</small><br><i class="ti ti-${r.ico}"></i><br><span class="ans">${esc(r.a)}</span><p style="font-size:18px;margin:6px 0 0">${esc(r.f)}</p><p style="font-size:15px;margin:10px 0 0;opacity:.8">Também valia: ${esc(r.o)}</p></div><p style="font-size:20px;font-weight:900;margin:0">+1 ponto para quem falou igual!</p>`
    :`<div class="card rev"><small style="font-weight:700">${esc(r.s)}</small><br><i class="ti ti-${r.v?'circle-check':'circle-x'}" style="color:${r.v?'#2f9e5a':'#d93b3b'}"></i><br><span class="ans" style="background:${r.v?'#2f9e5a':'#d93b3b'}">${r.v?'VERDADE':'MENTIRA'}</span><p style="font-size:18px;margin:6px 0 0">${esc(r.e)}</p></div><p style="font-size:20px;font-weight:900;margin:0">+1 ponto para quem acertou!</p>`;

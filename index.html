@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CasuloPlay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b1422">
-<meta name="mt-build" content="20261129211820">
+<meta name="mt-build" content="20261129212206">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -105,7 +105,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .ms button{position:relative}.ownb{position:absolute;top:10px;right:12px;background:var(--acc);color:#1a1300;font-style:normal;font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px}
 #fam{background:#1b2d7a;padding:max(16px,env(safe-area-inset-top)) 16px 24px}
 .fam{max-width:900px;margin:0 auto;min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
-.fam .top{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+.fam .top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fam{justify-content:flex-start}
 .fam h2{font-size:clamp(30px,6vw,64px);line-height:1.1;margin:0;font-weight:900}
 .fam .card{background:#fff;color:#1b2d7a;border-radius:28px;padding:clamp(18px,4vw,40px);width:100%;max-width:760px;border:6px solid var(--acc)}
 .fam .card h2{color:#1b2d7a}.fam .tag{display:inline-block;background:#ff7a1a;color:#fff;font-weight:900;padding:4px 16px;border-radius:999px;margin-bottom:10px}
@@ -755,7 +756,7 @@ const famShow=h=>{$('famIn').innerHTML=h;$('fam').classList.add('show');$('fam')
 const famClose=()=>{clearInterval(famT);fg=null;$('fam').classList.remove('show')};
 function famStart(){
   const pl=load('mt_famplayers',['Artur','Papai','Mamãe']);
-  famShow(`<div class="top"><button id="famX" class="big" style="background:rgba(255,255,255,.15)"><i class="ti ti-x"></i> Sair</button><span><i class="ti ti-device-tv"></i> Espelhe na TV</span></div>
+  famShow(`<div class="top"><button id="famX" class="big" style="background:rgba(255,255,255,.15)"><i class="ti ti-x"></i> Sair</button><button id="famTv" class="big" style="background:rgba(255,255,255,.15)"><i class="ti ti-device-tv"></i> Como ver na TV</button></div>
    <i class="ti ti-users-group" style="font-size:72px;color:var(--acc)"></i><h2>Modo Família</h2>
    <p style="font-size:18px;max-width:560px;margin:0">Joguem juntos, falando em voz alta. Dica: espelhe a tela na TV.</p>
    <div style="width:100%;max-width:520px"><p style="margin:0 0 8px;font-weight:700">Quem vai jogar?</p>
@@ -794,7 +795,15 @@ function famEnd(){
 }
 $('fam').addEventListener('click',e=>{
   if(e.target.closest('#famX')){famClose();return}
-  if(e.target.closest('#famAgain')){famStart();return}
+  if(e.target.closest('#famAgain')||e.target.closest('#famBack')){famStart();return}
+  if(e.target.closest('#famTv')){famShow(`<div class="top"><button id="famBack" class="big" style="background:rgba(255,255,255,.15)"><i class="ti ti-arrow-left"></i> Voltar</button><span></span></div>
+   <i class="ti ti-device-tv" style="font-size:72px;color:var(--acc)"></i><h2>Como ver na TV</h2>
+   <div class="card" style="text-align:left;font-size:18px;line-height:1.5">
+   <p style="margin:0 0 6px"><b>iPhone ou iPad (Apple TV ou TV com AirPlay)</b></p>
+   <p style="margin:0 0 14px">Abra a Central de Controle (deslize do canto superior direito para baixo), toque em <b>Espelhar Tela</b> e escolha a TV.</p>
+   <p style="margin:0 0 6px"><b>Android (TV com Chromecast ou Smart TV)</b></p>
+   <p style="margin:0 0 14px">Deslize o topo da tela para baixo e toque em <b>Transmitir tela</b> (ou Smart View, Espelhamento). Escolha a TV.</p>
+   <p style="margin:0">O celular e a TV precisam estar na mesma rede Wi-Fi. Depois de espelhar, deixe o celular deitado para a imagem ficar maior.</p></div>`);return}
   const a=e.target.closest('#famAdd');if(a){const v=$('famNew').value.trim();if(!v)return;const pl=load('mt_famplayers',['Artur','Papai','Mamãe']);if(pl.length<8)pl.push(v);save('mt_famplayers',pl);famStart();return}
   const rm=e.target.closest('[data-rmp]');if(rm){const pl=load('mt_famplayers',['Artur','Papai','Mamãe']);pl.splice(+rm.dataset.rmp,1);save('mt_famplayers',pl);famStart();return}
   const g=e.target.closest('[data-fgame]');if(g){if(!load('mt_famplayers',['x']).length){return}famGo(g.dataset.fgame);return}

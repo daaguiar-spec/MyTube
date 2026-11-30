@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="CasuloPlay">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b1422">
-<meta name="mt-build" content="20261129212206">
+<meta name="mt-build" content="20261129212450">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -772,7 +772,7 @@ function famGo(kind){
   fg={pl,sc:pl.map(()=>0),rs:rs.slice(0,10),i:0};famRound();
 }
 function famRound(){
-  const r=fg.rs[fg.i],n=fg.i+1;let c=r.t==='d'?3:5;
+  const r=fg.rs[fg.i],n=fg.i+1;let c=10;
   const head=`<div class="top"><button id="famX" class="big" style="background:rgba(255,255,255,.15)"><i class="ti ti-x"></i> Sair</button><span style="font-weight:900">Rodada ${n}/${fg.rs.length}</span></div>`;
   const q=r.t==='d'?`<div class="card"><span class="tag">NÚMERO ${n}</span><h2>${esc(r.p)}.</h2></div>`:`<div class="card"><span class="tag">VERDADE OU MENTIRA?</span><h2>${esc(r.s)}</h2></div>`;
   famShow(head+q+`<div class="cnt" id="famC">${c}</div>`);

@@ -212,7 +212,9 @@ dialog{border:0;border-radius:22px;background:#fff;color:var(--ink);width:min(48
 <div class="row"><button class="main" type="submit">Salvar</button><button type="button" id="cancel">Cancelar</button></div>
 <div id="more"><p id="pos" role="status"></p><div class="row"><button type="button" id="up">Mover para antes</button><button type="button" id="down">Mover para depois</button><button type="button" id="del">Apagar</button></div></div>
 </form></dialog>
-<dialog id="pd" aria-labelledby="pT"><form id="pf"><h2 id="pT"></h2><p id="pH" class="sm" style="margin-top:6px"></p><label for="pI">PIN de 4 a 8 números</label><input id="pI" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" style="-webkit-text-security:disc;letter-spacing:.2em;font-size:22px"><p id="pE" role="alert"></p><div class="row"><button class="main">Continuar</button><button type="button" id="pC">Cancelar</button><button type="button" id="pQ" hidden>Esqueci o PIN</button></div></form></dialog>
+<style>#pd{text-align:center}#pD{display:flex;justify-content:center;gap:16px;margin:18px 0 6px}#pD i{width:20px;height:20px;border-radius:50%;border:3px solid var(--main)}#pD i.on{background:var(--main)}#pE{min-height:24px;font-weight:700;color:#a3182c}
+#pK{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px auto 12px;max-width:270px}#pK button{min-height:58px;font:700 24px "Baloo 2",Nunito,sans-serif;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}#pK .t{font:700 14px Nunito,sans-serif}</style>
+<dialog id="pd" aria-labelledby="pT"><h2 id="pT"></h2><p id="pH" class="sm" style="margin-top:6px"></p><div id="pD" role="img" aria-label="0 números digitados"></div><p id="pE" role="alert"></p><div id="pK"></div></dialog>
 <dialog id="cd" aria-labelledby="cT"><form id="cf"><h2 id="cT">Trazer o roteiro</h2><label for="cX">Segure no campo abaixo e toque em Colar</label><textarea id="cX" rows="6"></textarea><p id="cM" role="alert" style="margin-top:8px"></p><div class="row"><button class="main">Trazer roteiro</button><button type="button" id="cC">Cancelar</button></div></form></dialog>
 <dialog id="bd" aria-labelledby="bT"><form id="bf"><h2 id="bT"></h2><label for="bX">Qual foi a parte mais legal?</label><textarea id="bX" rows="3" maxlength="600"></textarea><p id="bE" role="alert"></p><div class="row"><button class="main">Guardar</button><button type="button" id="bC">Cancelar</button></div></form></dialog>
 <script>
@@ -391,16 +393,23 @@ $('okAll').onclick=()=>okDay(sel);
 let seen=Date.now();
 const cfg={get:k=>{try{return localStorage.getItem('roteiro-'+k)||''}catch{return''}},quiet:(k,v)=>localStorage.setItem('roteiro-'+k,v),set(k,v){cfg.quiet(k,v);cfg.onchange?.(k)}};
 const hash=async(p,sal)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(sal),iterations:150000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')};
-let pm='',p1='',tries=0,lock=0;
+let pm='',p1='',pv='',tries=0,lock=0,busy=false;
 const enter=()=>{edit=true;seen=Date.now();nav('pais')};
-const ask=m=>{pm=m;$('pQ').hidden=m!=='ver'||!window.roteiroNuvem?.logado();$('pI').value='';$('pE').textContent='';$('pT').textContent={ver:'Área dos pais',novo:'Crie um PIN dos pais',rep:'Repita o PIN'}[m];$('pH').textContent=m==='novo'?'Invente um número só dos pais e anote. Não há como recuperar.':m==='rep'?'Digite o mesmo número de novo.':'';if(!$('pd').open)$('pd').showModal();$('pI').focus()};
-$('pI').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,8);if(v!==e.target.value)e.target.value=v;$('pE').textContent=''};
-$('hold').onclick=()=>ask(cfg.get('pin')?'ver':'novo');$('pC').onclick=()=>$('pd').close();$('pQ').onclick=()=>{$('pd').close();window.roteiroNuvem?.esqueci(()=>ask('novo'))};
-$('pf').onsubmit=async e=>{e.preventDefault();const v=$('pI').value;if(!/^\d{4,8}$/.test(v)){$('pE').textContent='Use de 4 a 8 números.';return}
-  if(pm==='ver'){if(Date.now()<lock){$('pE').textContent='Muitas tentativas. Espere 1 minuto.';return}const[a,b]=cfg.get('pin').split(':');if(await hash(v,a)===b){tries=0;$('pd').close();return enter()}if(++tries>=5){tries=0;lock=Date.now()+60000}$('pI').value='';$('pE').textContent='PIN incorreto.';return}
+// PIN antigo pode ter mais de 4 numeros; o tamanho fica guardado nos novos
+const plen=()=>pm==='ver'?+(cfg.get('pin').split(':')[2]||0):4;
+const dots=()=>{const n=plen()||Math.max(4,pv.length);$('pD').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<pv.length?'on':''}"></i>`).join('');$('pD').setAttribute('aria-label',pv.length+' números digitados');const b=$('pK').querySelector('[data-k=ok]');if(b)b.hidden=!!plen()||pv.length<4};
+$('pK').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')+'<button type="button" class="t" data-k="x">Cancelar</button><button type="button" data-k="0">0</button><button type="button" class="t" data-k="b">Apagar</button><button type="button" class="t main" style="grid-column:1/-1" data-k="ok" hidden>Entrar</button>';
+const ask=(m,msg)=>{pm=m;pv='';$('pT').textContent={ver:'Área dos pais',novo:'Crie um PIN dos pais',rep:'Agora repita o PIN'}[m];$('pH').textContent={ver:'Digite o PIN',novo:'Escolha 4 números e anote. Não há como recuperar.',rep:'Digite os mesmos 4 números.'}[m];$('pE').textContent=msg||'';dots();if(!$('pd').open)$('pd').showModal()};
+const pok=async()=>{const v=pv;busy=true;try{
+  if(pm==='ver'){if(Date.now()<lock)return ask('ver','Muitas tentativas. Espere 1 minuto.');const[a,b]=cfg.get('pin').split(':');if(await hash(v,a)===b){tries=0;$('pd').close();return enter()}if(++tries>=5){tries=0;lock=Date.now()+60000}return ask('ver','PIN incorreto. Tente de novo.')}
   if(pm==='novo'){p1=v;return ask('rep')}
-  if(v!==p1){ask('novo');$('pE').textContent='Os PINs não ficaram iguais. Comece de novo.';return}
-  const sal=crypto.randomUUID();cfg.set('pin',sal+':'+await hash(v,sal));p1='';$('pd').close();if(!edit)enter();else toast('PIN trocado.')};
+  if(v!==p1){p1='';return ask('novo','Os números não ficaram iguais. Escolha de novo.')}
+  const sal=uid()+uid();cfg.set('pin',sal+':'+await hash(v,sal)+':4');p1='';$('pd').close();if(!edit)enter();else toast('PIN trocado.')
+  }catch(x){ask(pm,'Não deu certo ('+String(x?.name||x).slice(0,30)+').')}finally{busy=false}};
+const tecla=k=>{if(busy)return;if(k==='x')return $('pd').close();if(k==='ok')return pok();if(k==='b')pv=pv.slice(0,-1);else if(pv.length<(plen()||8)){pv+=k;$('pE').textContent=''}dots();if(plen()&&pv.length===plen()){busy=true;setTimeout(pok,180)}};
+$('pK').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.k)};
+$('pd').addEventListener('keydown',e=>{if(/^\d$/.test(e.key))tecla(e.key);else if(e.key==='Backspace')tecla('b')});
+$('hold').onclick=()=>ask(cfg.get('pin')?'ver':'novo');
 const nome=()=>{const n=cfg.get('nome');$('nm').textContent=n;$('nm').hidden=!n;$('xN').value=n};nome();cfg.refresh=nome;window.roteiroCfg=cfg;
 $('xNs').onclick=()=>{cfg.set('nome',$('xN').value.trim());nome();$('xM').textContent='Salvo.'};$('xP').onclick=()=>ask('novo');
 $('xC').onclick=async()=>{const t='ROTEIRO1:'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({nome:cfg.get('nome'),d:window.roteiroDB.dump()}))));try{await navigator.clipboard.writeText(t);$('xM').textContent='Código copiado. Guarde em lugar seguro.'}catch{$('xT').value=t;$('xT').select();$('xM').textContent='Selecione e copie o código acima.'}};

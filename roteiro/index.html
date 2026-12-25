@@ -32,6 +32,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stro
 #menu .o{width:36px;height:36px;border-radius:50%;background:#ffffff30;display:grid;place-items:center}
 #menu button>svg{grid-column:4}#menu .o{font-size:21px}#menu em{font:800 13px Nunito,sans-serif;background:#fff;color:var(--ink);border-radius:9px;padding:3px 8px}
 #eve{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:9px 14px;margin-bottom:12px;font-size:15px;color:var(--ink)}#eve span{font-size:28px}#eve small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+#cl0{margin:0 0 12px;border:0;color:var(--ink)}
 #inst{background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 #hm{background:#ffffff1f;border-radius:14px;padding:10px 14px;margin-bottom:12px}
 #foot{text-align:center;padding-top:16px}#hold{background:none;border-color:transparent;color:#dbe6ff;font-weight:500}
@@ -41,7 +42,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stro
 <img src="menino.webp" alt="Menino sorrindo com o polegar para cima" width="181" height="205">
 <p id="hm" role="status" hidden></p>
 <button id="eve" data-go="eventos" hidden></button>
-<p id="inst" hidden></p>
+<p id="inst" hidden></p><button id="cl0" class="full" hidden>☁️ Entrar na conta da família</button>
 <nav id="menu" aria-label="Menu"></nav>
 <div id="foot"><button id="hold">Área dos pais</button><p id="tip" role="status"></p></div>
 </div></div>
@@ -177,7 +178,8 @@ form.kid #conf,form.kid [for=fO],form.kid #fO,form.kid [for=fP],form.kid #fP,for
 <style>.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}.ap button{padding:6px 2px;font-size:14px;line-height:1.15}.ap [aria-pressed=true]{border-color:var(--ink);background:#e4ecff}</style>
 <section data-v="pais" hidden><div class="row" style="margin:0 0 16px"><button data-go="dia">Organizar os dias</button><button data-go="eventos">Eventos especiais</button><button data-go="mudancas">Contar uma mudança</button></div>
 <h2>Para confirmar</h2><p class="sm" style="margin-bottom:12px">Só vocês confirmam os compromissos.</p><div id="pend"></div>
-<details class="box" style="margin-top:22px"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">Ajustes e cópia de segurança</summary>
+<details class="box" style="margin-top:22px"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">Conta, ajustes e cópia de segurança</summary>
+<p id="xS" style="font-weight:700">Guardado só neste celular.</p><button class="main full" id="xL" hidden>☁️ Entrar na conta da família</button><button class="full" id="xO" hidden>Sair da conta neste celular</button>
 <label for="xN">Texto embaixo do título (ex.: do Pedro)</label><input id="xN" maxlength="30" autocomplete="off"><button class="full" id="xNs">Salvar</button>
 <label for="xT">Trazer um roteiro (cole o código aqui)</label><textarea id="xT" rows="3"></textarea><button class="full" id="xI">Trazer roteiro</button>
 <button class="full" id="xC">Copiar tudo como código</button><button class="full" id="xP">Trocar o PIN</button><p id="xM" role="status" style="margin-top:10px"></p></details></section>
@@ -208,15 +210,16 @@ dialog{border:0;border-radius:22px;background:#fff;color:var(--ink);width:min(48
 <div class="row"><button class="main" type="submit">Salvar</button><button type="button" id="cancel">Cancelar</button></div>
 <div id="more"><p id="pos" role="status"></p><div class="row"><button type="button" id="up">Mover para antes</button><button type="button" id="down">Mover para depois</button><button type="button" id="del">Apagar</button></div></div>
 </form></dialog>
-<dialog id="pd" aria-labelledby="pT"><form id="pf"><h2 id="pT"></h2><p id="pH" class="sm" style="margin-top:6px"></p><label for="pI">PIN de 4 a 8 números</label><input id="pI" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><p id="pE" role="alert"></p><div class="row"><button class="main">Continuar</button><button type="button" id="pC">Cancelar</button></div></form></dialog>
+<dialog id="pd" aria-labelledby="pT"><form id="pf"><h2 id="pT"></h2><p id="pH" class="sm" style="margin-top:6px"></p><label for="pI">PIN de 4 a 8 números</label><input id="pI" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><p id="pE" role="alert"></p><div class="row"><button class="main">Continuar</button><button type="button" id="pC">Cancelar</button><button type="button" id="pQ" hidden>Esqueci o PIN</button></div></form></dialog>
+<dialog id="ld" aria-labelledby="lT"><form id="lf"><h2 id="lT"></h2><p id="lH" class="sm" style="margin-top:6px"></p><label for="lE">E-mail</label><input id="lE" type="email" autocomplete="username" autocapitalize="none"><label for="lS">Senha</label><input id="lS" type="password" autocomplete="current-password"><p id="lM" role="alert" style="margin-top:8px"></p><button class="main full">Entrar</button><button type="button" class="full" id="lG">Entrar com Google</button><div class="row"><button type="button" id="lN">Criar conta</button><button type="button" id="lR">Esqueci a senha</button><button type="button" id="lC">Cancelar</button></div></form></dialog>
 <dialog id="bd" aria-labelledby="bT"><form id="bf"><h2 id="bT"></h2><label for="bX">Qual foi a parte mais legal?</label><textarea id="bX" rows="3" maxlength="600"></textarea><p id="bE" role="alert"></p><div class="row"><button class="main">Guardar</button><button type="button" id="bC">Cancelar</button></div></form></dialog>
 <script>
 {const K='roteiro-dados',C=['steps','events','changes','reviews'];let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}for(const c of C)S[c]??={};
 const subs=[],put=()=>localStorage.setItem(K,JSON.stringify(S)),fire=c=>subs.filter(x=>x.c===c).forEach(x=>x.go());
 const col=c=>{let w=null;const q={where(f,o,v){w=d=>o==='>='?d[f]>=v:true;return q},onSnapshot(cb,er){const x={c,go(){cb({metadata:{fromCache:false},docs:Object.entries(S[c]).filter(([,d])=>!w||w(d)).map(([id,d])=>({id,data:()=>structuredClone(d)}))})}};subs.push(x);queueMicrotask(x.go);return()=>subs.splice(subs.indexOf(x),1)}};return q};
 const mut=(c,f)=>{const old=structuredClone(S[c]);f();try{put()}catch(e){S[c]=old;throw e}fire(c)};
-const db={collection:col,doc(p){const[c,id]=p.split('/');return{set:async d=>mut(c,()=>{S[c][id]=structuredClone(d)}),delete:async()=>mut(c,()=>{delete S[c][id]})}}};
-window.roteiroDB={dump:()=>structuredClone(S),load(d){let n=0;for(const c of C)for(const[id,x]of Object.entries(d?.[c]||{}))if(/^[\w-]{1,60}$/.test(id)&&x&&/^\d{4}-\d\d-\d\d$/.test(x.date)){S[c][id]=x;n++}put();C.forEach(fire);return n}};
+const db={collection:col,doc(p){const[c,id]=p.split('/');return{set:async d=>{mut(c,()=>{S[c][id]=structuredClone(d)});roteiroDB.onchange?.(c,id)},delete:async()=>{mut(c,()=>{delete S[c][id]});roteiroDB.onchange?.(c,id)}}}};
+window.roteiroDB={dump:()=>structuredClone(S),get:(c,id)=>S[c][id],replace(c,m){if(JSON.stringify(m)===JSON.stringify(S[c]))return;S[c]=m;put();fire(c)},clear(){for(const c of C)S[c]={};put();C.forEach(fire)},load(d){let n=0;for(const c of C)for(const[id,x]of Object.entries(d?.[c]||{}))if(/^[\w-]{1,60}$/.test(id)&&x&&/^\d{4}-\d\d-\d\d$/.test(x.date)){S[c][id]=x;n++;roteiroDB.onchange?.(c,id)}put();C.forEach(fire);return n}};
 window.claude={use:async n=>n==='db'?db:null};
 addEventListener('storage',e=>{if(e.key===K)try{S=JSON.parse(e.newValue)||{};for(const c of C)S[c]??={};C.forEach(fire)}catch{}});
 navigator.storage?.persist?.().catch(()=>{});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
@@ -383,18 +386,18 @@ const okDay=async(k,E)=>{const A=[...steps.filter(s=>s.date===k&&s.conf!=='sim')
   if(await run(async()=>{for(const[c,o]of A)await save(c,{...o,conf:'sim',pend:false})}))toast('Tudo confirmado.',async()=>{for(const[c,o]of A)await save(c,o)})};
 $('okAll').onclick=()=>okDay(sel);
 let seen=Date.now();
-const cfg={get:k=>{try{return localStorage.getItem('roteiro-'+k)||''}catch{return''}},set:(k,v)=>localStorage.setItem('roteiro-'+k,v)};
+const cfg={get:k=>{try{return localStorage.getItem('roteiro-'+k)||''}catch{return''}},quiet:(k,v)=>localStorage.setItem('roteiro-'+k,v),set(k,v){cfg.quiet(k,v);cfg.onchange?.(k)}};
 const hash=async(p,sal)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(sal),iterations:150000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')};
 let pm='',p1='',tries=0,lock=0;
 const enter=()=>{edit=true;seen=Date.now();nav('pais')};
-const ask=m=>{pm=m;$('pI').value='';$('pE').textContent='';$('pT').textContent={ver:'Área dos pais',novo:'Crie um PIN dos pais',rep:'Repita o PIN'}[m];$('pH').textContent=m==='novo'?'Só os pais devem saber. Anote em lugar seguro: não há como recuperar.':'';if(!$('pd').open)$('pd').showModal();$('pI').focus()};
-$('hold').onclick=()=>ask(cfg.get('pin')?'ver':'novo');$('pC').onclick=()=>$('pd').close();
+const ask=m=>{pm=m;$('pQ').hidden=m!=='ver'||!window.roteiroNuvem?.logado();$('pI').value='';$('pE').textContent='';$('pT').textContent={ver:'Área dos pais',novo:'Crie um PIN dos pais',rep:'Repita o PIN'}[m];$('pH').textContent=m==='novo'?window.roteiroNuvem?.logado()?'Só os pais devem saber. Vale em todos os aparelhos da conta.':'Só os pais devem saber. Anote: sem a conta da família, não há como recuperar.':'';if(!$('pd').open)$('pd').showModal();$('pI').focus()};
+$('hold').onclick=()=>ask(cfg.get('pin')?'ver':'novo');$('pC').onclick=()=>$('pd').close();$('pQ').onclick=()=>{$('pd').close();window.roteiroNuvem?.esqueci(()=>ask('novo'))};
 $('pf').onsubmit=async e=>{e.preventDefault();const v=$('pI').value;if(!/^\d{4,8}$/.test(v)){$('pE').textContent='Use de 4 a 8 números.';return}
   if(pm==='ver'){if(Date.now()<lock){$('pE').textContent='Muitas tentativas. Espere 1 minuto.';return}const[a,b]=cfg.get('pin').split(':');if(await hash(v,a)===b){tries=0;$('pd').close();return enter()}if(++tries>=5){tries=0;lock=Date.now()+60000}$('pI').value='';$('pE').textContent='PIN incorreto.';return}
   if(pm==='novo'){p1=v;return ask('rep')}
   if(v!==p1){ask('novo');$('pE').textContent='Os PINs não ficaram iguais. Comece de novo.';return}
   const sal=crypto.randomUUID();cfg.set('pin',sal+':'+await hash(v,sal));p1='';$('pd').close();if(!edit)enter();else toast('PIN trocado.')};
-const nome=()=>{const n=cfg.get('nome');$('nm').textContent=n;$('nm').hidden=!n;$('xN').value=n};nome();
+const nome=()=>{const n=cfg.get('nome');$('nm').textContent=n;$('nm').hidden=!n;$('xN').value=n};nome();cfg.refresh=nome;window.roteiroCfg=cfg;
 $('xNs').onclick=()=>{cfg.set('nome',$('xN').value.trim());nome();$('xM').textContent='Salvo.'};$('xP').onclick=()=>ask('novo');
 $('xC').onclick=async()=>{const t='ROTEIRO1:'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({nome:cfg.get('nome'),d:window.roteiroDB.dump()}))));try{await navigator.clipboard.writeText(t);$('xM').textContent='Código copiado. Guarde em lugar seguro.'}catch{$('xT').value=t;$('xT').select();$('xM').textContent='Selecione e copie o código acima.'}};
 $('xI').onclick=()=>{try{const t=$('xT').value.replace(/\s+/g,'');if(!t.startsWith('ROTEIRO1:'))throw 0;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(9)),c=>c.charCodeAt(0))));const n=window.roteiroDB.load(o.d);if(o.nome&&!cfg.get('nome')){cfg.set('nome',String(o.nome).slice(0,30));nome()}$('xT').value='';$('xM').textContent=n+' itens trazidos.'}catch{$('xM').textContent='Esse código não está completo. Copie de novo, do começo ao fim.'}};
@@ -563,4 +566,5 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({sel,edit,prop,rd,rc,ic,cv:cv(),fa:$('fA').checked,f:Object.fromEntries(FL.map(i=>[i,$(i).value])),bd:$('bd').open?bid:'',bt:$('bT').textContent,dlg:$('dlg').open?cur:null}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
-</script></body></html>
+</script>
+<script type="module" src="nuvem.js"></script></body></html>

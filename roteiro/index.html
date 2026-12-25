@@ -33,6 +33,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 #menu .o{width:36px;height:36px;border-radius:50%;background:#ffffff30;display:grid;place-items:center}
 #menu button>svg{grid-column:4}#menu .o{font-size:21px}#menu em{font:800 13px Nunito,sans-serif;background:#fff;color:var(--ink);border-radius:9px;padding:3px 8px}
 #eve{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:9px 14px;margin-bottom:12px;font-size:15px;color:var(--ink)}#eve span{font-size:28px}#eve small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+#cola{margin:0 0 12px;border:0;color:var(--ink)}
 #cl0{margin:0 0 12px;border:0;color:var(--ink)}
 #inst{background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 #hm{background:#ffffff1f;border-radius:14px;padding:10px 14px;margin-bottom:12px}
@@ -43,7 +44,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 <img src="menino.webp" alt="Menino sorrindo com o polegar para cima" width="181" height="205">
 <p id="hm" role="status" hidden></p>
 <button id="eve" data-go="eventos" hidden></button>
-<p id="inst" hidden></p><button id="cl0" class="full" hidden>☁️ Entrar na conta da família</button>
+<p id="inst" hidden></p><button id="cl0" class="full" hidden>☁️ Entrar na conta da família</button><button id="cola" class="full" hidden>📋 Colar o roteiro que copiei</button>
 <nav id="menu" aria-label="Menu"></nav>
 <div id="foot"><button id="hold">Área dos pais</button><p id="tip" role="status"></p></div>
 </div></div>
@@ -180,7 +181,7 @@ form.kid #conf,form.kid [for=fO],form.kid #fO,form.kid [for=fP],form.kid #fP,for
 <section data-v="pais" hidden><div class="row" style="margin:0 0 16px"><button data-go="dia">Organizar os dias</button><button data-go="eventos">Eventos especiais</button><button data-go="mudancas">Contar uma mudança</button></div>
 <h2>Para confirmar</h2><p class="sm" style="margin-bottom:12px">Só vocês confirmam os compromissos.</p><div id="pend"></div>
 <details class="box" style="margin-top:22px"><summary style="font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center">Conta, ajustes e cópia de segurança</summary>
-<p id="xS" style="font-weight:700">Guardado só neste celular.</p><button class="main full" id="xL" hidden>☁️ Entrar na conta da família</button><button class="full" id="xO" hidden>Sair da conta neste celular</button>
+<p id="xS" style="font-weight:700">O roteiro fica guardado neste celular.</p><button class="main full" id="xL" hidden>☁️ Entrar na conta da família</button><button class="full" id="xO" hidden>Sair da conta neste celular</button>
 <label for="xN">Texto embaixo do título (ex.: do Pedro)</label><input id="xN" maxlength="30" autocomplete="off"><button class="full" id="xNs">Salvar</button>
 <label for="xT">Trazer um roteiro (cole o código aqui)</label><textarea id="xT" rows="3"></textarea><button class="full" id="xI">Trazer roteiro</button>
 <button class="full" id="xC">Copiar tudo como código</button><button class="full" id="xP">Trocar o PIN</button><p id="xM" role="status" style="margin-top:10px"></p></details></section>
@@ -212,6 +213,7 @@ dialog{border:0;border-radius:22px;background:#fff;color:var(--ink);width:min(48
 <div id="more"><p id="pos" role="status"></p><div class="row"><button type="button" id="up">Mover para antes</button><button type="button" id="down">Mover para depois</button><button type="button" id="del">Apagar</button></div></div>
 </form></dialog>
 <dialog id="pd" aria-labelledby="pT"><form id="pf"><h2 id="pT"></h2><p id="pH" class="sm" style="margin-top:6px"></p><label for="pI">PIN de 4 a 8 números</label><input id="pI" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"><p id="pE" role="alert"></p><div class="row"><button class="main">Continuar</button><button type="button" id="pC">Cancelar</button><button type="button" id="pQ" hidden>Esqueci o PIN</button></div></form></dialog>
+<dialog id="cd" aria-labelledby="cT"><form id="cf"><h2 id="cT">Trazer o roteiro</h2><label for="cX">Segure no campo abaixo e toque em Colar</label><textarea id="cX" rows="6"></textarea><p id="cM" role="alert" style="margin-top:8px"></p><div class="row"><button class="main">Trazer roteiro</button><button type="button" id="cC">Cancelar</button></div></form></dialog>
 <dialog id="ld" aria-labelledby="lT"><form id="lf"><h2 id="lT"></h2><p id="lH" class="sm" style="margin-top:6px"></p><label for="lE">E-mail</label><input id="lE" type="email" autocomplete="username" autocapitalize="none"><label for="lS">Senha</label><input id="lS" type="password" autocomplete="current-password"><p id="lM" role="alert" style="margin-top:8px"></p><button class="main full">Entrar</button><button type="button" class="full" id="lG">Entrar com Google</button><div class="row"><button type="button" id="lN">Criar conta</button><button type="button" id="lR">Esqueci a senha</button><button type="button" id="lC">Cancelar</button></div></form></dialog>
 <dialog id="bd" aria-labelledby="bT"><form id="bf"><h2 id="bT"></h2><label for="bX">Qual foi a parte mais legal?</label><textarea id="bX" rows="3" maxlength="600"></textarea><p id="bE" role="alert"></p><div class="row"><button class="main">Guardar</button><button type="button" id="bC">Cancelar</button></div></form></dialog>
 <script>
@@ -320,7 +322,7 @@ function draw(){const fid=document.activeElement?.id;
   $('home').hidden=view!=='home';$('app').hidden=view==='home';
   document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==view);
   $('pbar').hidden=!edit;
-  if(view==='home'){let seen;const te=vev().find(e=>gap(e.date)===1&&e.conf!=='nao'),tp=te?parts(te).filter(x=>!x.d).map(x=>x.t):[];$('eve').hidden=!te;$('eve').innerHTML=te?`<span aria-hidden="true">${em(te.icon)}</span><div>${te.conf==='sim'?'Amanhã tem':'Amanhã:'} ${esc(te.title)}<small>${te.conf==='plan'?'Ainda estamos organizando.':tp.length?'Para separar: '+esc(tp.join(', ')):'Toque para ver'}</small></div>`:'';
+  if(view==='home'){let seen;$('cola').hidden=!!(steps.length||evs.length);const te=vev().find(e=>gap(e.date)===1&&e.conf!=='nao'),tp=te?parts(te).filter(x=>!x.d).map(x=>x.t):[];$('eve').hidden=!te;$('eve').innerHTML=te?`<span aria-hidden="true">${em(te.icon)}</span><div>${te.conf==='sim'?'Amanhã tem':'Amanhã:'} ${esc(te.title)}<small>${te.conf==='plan'?'Ainda estamos organizando.':tp.length?'Para separar: '+esc(tp.join(', ')):'Toque para ver'}</small></div>`:'';
     const pn=[...steps,...evs].filter(s=>s.pend&&gap(s.date)>=0).length;$('hold').textContent='🔒 Área dos pais'+(pn?` (${pn} para ver)`:'');try{seen=localStorage.getItem('roteiro-visto')}catch{}
     const c=chg.filter(c=>gap(c.date)>=0).sort((a,b)=>b.ts-a.ts)[0];$('b-mudancas').hidden=!c||c.id===seen;$('b-mudancas').textContent='Novo'}
   else{$('hi').innerHTML=VW[view][0];$('ht').textContent=VW[view][1];R[view]()}
@@ -402,7 +404,22 @@ $('pf').onsubmit=async e=>{e.preventDefault();const v=$('pI').value;if(!/^\d{4,8
 const nome=()=>{const n=cfg.get('nome');$('nm').textContent=n;$('nm').hidden=!n;$('xN').value=n};nome();cfg.refresh=nome;window.roteiroCfg=cfg;
 $('xNs').onclick=()=>{cfg.set('nome',$('xN').value.trim());nome();$('xM').textContent='Salvo.'};$('xP').onclick=()=>ask('novo');
 $('xC').onclick=async()=>{const t='ROTEIRO1:'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({nome:cfg.get('nome'),d:window.roteiroDB.dump()}))));try{await navigator.clipboard.writeText(t);$('xM').textContent='Código copiado. Guarde em lugar seguro.'}catch{$('xT').value=t;$('xT').select();$('xM').textContent='Selecione e copie o código acima.'}};
-$('xI').onclick=()=>{try{const t=$('xT').value.replace(/\s+/g,'');if(!t.startsWith('ROTEIRO1:'))throw 0;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(9)),c=>c.charCodeAt(0))));const n=window.roteiroDB.load(o.d);if(o.nome&&!cfg.get('nome')){cfg.set('nome',String(o.nome).slice(0,30));nome()}$('xT').value='';$('xM').textContent=n+' itens trazidos.'}catch{$('xM').textContent='Esse código não está completo. Copie de novo, do começo ao fim.'}};
+const adv=t=>{const q=t.toLowerCase();for(const[k,x]of[['sol',/acord|levant/],['comida',/almo[çc]|jant|caf[ée]|lanch|comer/],['lua',/dormir|descans/],['piscina',/piscina/],['presente',/presente|natal$/],['festa',/festa|ano.?novo/],['cinema',/cinema|filme/],['praia',/praia/],['escola',/escola|aula/],['saude',/m[ée]dic|dentista|consulta/],['carro',/^ir |sair|viaj/],['avos',/vov[óôo]/],['casa',/casa/]])if(x.test(q))return k;return'estrela'};
+// aceita o codigo antigo ou um texto simples, uma atividade por linha
+function trazer(t){t=t.trim();const cod=t.replace(/\s+/g,'');if(cod.startsWith('ROTEIRO1:')){const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(cod.slice(9)),c=>c.charCodeAt(0))));const n=roteiroDB.load(o.d);if(o.nome&&!cfg.get('nome')){cfg.set('nome',String(o.nome).slice(0,30));nome()}return n}
+  const L=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!/^MEU ROTEIRO/i.test(L[0]||''))throw 0;const D=roteiroDB.dump(),N={steps:{},events:{}};let dia='',last=null,n=0;
+  const iso=m=>`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`,tem=(c,d,ti)=>Object.values({...D[c],...N[c]}).some(x=>x.date===d&&x.title.toLowerCase()===ti.toLowerCase());
+  const ord={};for(const x of Object.values(D.steps))ord[x.date]=Math.max(ord[x.date]||0,x.order||0);
+  for(const l of L.slice(1)){let m;if(m=l.match(/^nome:\s*(.+)$/i)){if(!cfg.get('nome')){cfg.set('nome',m[1].slice(0,30));nome()}}
+    else if(m=l.match(/^evento\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(.+)$/i)){const d=iso(m);if(!tem('events',d,m[4])){N.events[uid()+n++]={date:d,title:m[4].slice(0,80),icon:adv(m[4])}}last=null}
+    else if(m=l.match(/^dia\s+(\d{1,2})\/(\d{1,2})\/(\d{4})$/i)){dia=iso(m);last=null}
+    else if((m=l.match(/^plano b:\s*(.+)$/i))&&last)last.note=m[1].slice(0,200);
+    else if(dia&&(m=l.match(/^(?:(~)?\s*(\d{2}:\d{2})|--)\s+(.+)$/))){const ti=m[3].slice(0,80);last=null;if(!tem('steps',dia,ti)){ord[dia]=(ord[dia]||0)+1;last=N.steps[uid()+n++]={date:dia,title:ti,icon:adv(ti),time:m[2]||'',approx:!!m[1],note:'',desc:'',parts:[],done:gap(dia)<0,order:ord[dia],...(gap(dia)<0?{}:{conf:'plan',pend:true})}}}}
+  return roteiroDB.load(N)}
+const okt=n=>n?n+(n>1?' itens trazidos.':' item trazido.'):'Tudo isso já está no roteiro.';
+$('xI').onclick=()=>{try{$('xM').textContent=okt(trazer($('xT').value));$('xT').value=''}catch{$('xM').textContent='Não reconheci esse texto. Copie de novo, do começo ao fim.'}};
+$('cola').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch{}try{const n=trazer(t);draw();toast(okt(n))}catch{$('cX').value='';$('cM').textContent='';$('cd').showModal()}};
+$('cC').onclick=()=>$('cd').close();$('cf').onsubmit=e=>{e.preventDefault();try{const n=trazer($('cX').value);$('cd').close();draw();toast(okt(n))}catch{$('cM').textContent='Não reconheci esse texto. Copie de novo, do começo ao fim.'}};
 if(!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone){$('inst').hidden=false;$('inst').textContent=/iPhone|iPad/.test(navigator.userAgent)?'Para instalar: no Safari, toque em Compartilhar e em “Adicionar à Tela de Início”. Depois, abra sempre pelo ícone.':'Para instalar: abra o menu do navegador e toque em “Instalar app” ou “Adicionar à tela inicial”.'}
 $('edit').onclick=()=>{edit=false;nav('home')};
 for(const x of['pointerdown','keydown'])addEventListener(x,()=>seen=Date.now(),true);
@@ -568,5 +585,4 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({sel,edit,prop,rd,rc,ic,cv:cv(),fa:$('fA').checked,f:Object.fromEntries(FL.map(i=>[i,$(i).value])),bd:$('bd').open?bid:'',bt:$('bT').textContent,dlg:$('dlg').open?cur:null}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
-</script>
-<script type="module" src="nuvem.js"></script></body></html>
+</script></body></html>

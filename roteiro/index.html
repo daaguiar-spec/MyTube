@@ -22,6 +22,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stro
 [hidden]{display:none!important}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.full{width:100%;margin-top:12px}.box h2+textarea{margin-top:8px}.sm{color:var(--soft);font-size:15px}
 .wrap{max-width:560px;margin:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}input::-webkit-date-and-time-value{text-align:left}
 </style></head><body>
 <style>
 #home{min-height:100%;background:linear-gradient(#02184a,#0641a5);color:#fff;padding:22px 18px 20px}
@@ -225,6 +226,7 @@ addEventListener('storage',e=>{if(e.key===K)try{S=JSON.parse(e.newValue)||{};for
 navigator.storage?.persist?.().catch(()=>{});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 <script>
+'use strict';
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IC={sol:['Acordar','☀️'],comida:['Comer','🍲'],bola:['Lazer','⚽'],piscina:['Piscina','🏊'],praia:['Praia','🏖️'],cinema:['Cinema','🎬'],tela:['Jogos','🎮'],amigos:['Amigos','🧒'],pessoas:['Família','👨‍👩‍👦'],avos:['Avós','👵'],casa:['Casa','🏠'],carro:['Sair','🚗'],viagem:['Viagem','✈️'],presente:['Presentes','🎁'],natal:['Natal','🎄'],bolo:['Aniversário','🎂'],festa:['Festa','🎉'],escola:['Escola','🎒'],livro:['Ler','📚'],banho:['Banho','🛁'],saude:['Consulta','🩺'],lua:['Dormir','🌙'],estrela:['Outro','⭐']};
@@ -341,7 +343,7 @@ const at=(L,j)=>!L.length?1:j<0||j>=L.length?L.at(-1).order+1:j?(L[j-1].order+L[
 const slot=(L,t)=>t?L.findIndex(s=>s.time&&s.time>t):-1;
 
 function pick(k){ic=k;$('icons').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===k))}
-function open(kind,o,v,kid){cur={kind,id:o?.id||null,date:o?.date||sel,kid:!!kid};$('form').classList.toggle('kid',!!kid);$('form').classList.toggle('ke',!!kid&&kind==='events');v=v||o||{};const st=kind==='steps';
+function abrir(kind,o,v,kid){cur={kind,id:o?.id||null,date:o?.date||sel,kid:!!kid};$('form').classList.toggle('kid',!!kid);$('form').classList.toggle('ke',!!kid&&kind==='events');v=v||o||{};const st=kind==='steps';
   $('dt').textContent=(o?'Alterar ':st?'Nova ':'Novo ')+(st?'atividade':'evento');
   $('only1').hidden=!st;$('only2').hidden=st;$('err').textContent='';$('lP').textContent=st?'Partes menores (uma por linha)':'O que preparar (uma coisa por linha)';
   $('fT').value=v.title||'';$('fH').value=v.time||'';$('fA').checked=!!v.approx;$('fN').value=v.note||'';$('fO').value=v.desc||'';$('fP').value=v.ptext??parts(v).map(x=>x.t).join('\n');$('fD').value=v.date||'';$('fD').min=kid?today():'';$('fS').value=v.show??'';$('fM').value=v.model||'';$('evm').hidden=!!cur.id&&steps.some(s=>s.ev===cur.id);$('fO').placeholder=st?'':'Quem vai, onde é e como vai ser';
@@ -367,7 +369,7 @@ $('model').innerHTML='<option value="">Escolha o roteiro</option>'+Object.keys(M
 const mk=(n,to,pend,ev)=>{const base=of(to).at(-1)?.order??0;return MD[n].map(([title,icon,note,q],i)=>({id:uid()+i,date:to,title,icon,note,time:'',approx:false,done:false,conf:'plan',pend,ev,order:base+i+1,parts:(q||[]).map(t=>({t,d:false}))}))};
 const useM=(n,to,pend)=>addMany(mk(n,to,pend),pend?'Guardado. Papai e mamãe confirmam depois.':'Roteiro adicionado no fim do dia.');
 $('fM').innerHTML='<option value="">Não colocar agora</option>'+Object.keys(MD).map(k=>`<option>${k}</option>`).join('');
-$('sugEv').onclick=()=>open('events',null,null,true);
+$('sugEv').onclick=()=>abrir('events',null,null,true);
 let bid='';const best=(o,t)=>{bid=o.id;$('bT').textContent=o.title||'Já vivi';$('bX').value=t??o.best??'';$('bE').textContent='';$('bd').showModal()};
 $('bC').onclick=()=>$('bd').close();
 $('bf').onsubmit=async e=>{e.preventDefault();const o=evs.find(x=>x.id===bid);if(o&&await run(()=>save('events',{...o,best:$('bX').value.trim()})))$('bd').close();else $('bE').textContent='Não consegui guardar. Tente de novo.'};
@@ -376,12 +378,12 @@ $('ideas').innerHTML=Object.keys(MD).map(n=>`<button data-m="${n}">${n}</button>
 $('pOpen').onclick=()=>{planOn=sel;draw();$('opts').scrollIntoView({block:'nearest'})};
 $('opts').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.p;
   if(a==='falar'){$('tD').value=sel;prop=null;pr();ret='dia';nav('falar')}
-  if(a==='um')open('steps',null,null,true);
+  if(a==='um')abrir('steps',null,null,true);
   if(a==='ideia')$('ideas').hidden=!$('ideas').hidden;
   if(b.dataset.m){b.disabled=true;if(await useM(b.dataset.m,sel,true)){planOn='';$('ideas').hidden=true;draw();scrollTo(0,0)}b.disabled=false}};
 $('copy').onchange=async e=>{const k=e.target.value,to=sel;if(!k)return;const base=of(to).at(-1)?.order??0;
   await addMany(of(k).map((s,i)=>({...s,ev:undefined,id:uid()+i,date:to,done:false,conf:'plan',pend:false,parts:parts(s).map(x=>({t:x.t,d:false})),order:base+i+1})),'Atividades copiadas, em planejamento.')};
-$('addStep').onclick=()=>open('steps');$('addEv').onclick=()=>open('events');
+$('addStep').onclick=()=>abrir('steps');$('addEv').onclick=()=>abrir('events');
 const okDay=async(k,E)=>{const A=[...steps.filter(s=>s.date===k&&s.conf!=='sim').map(o=>['steps',o]),...(E?evs.filter(s=>s.date===k&&s.conf!=='sim').map(o=>['events',o]):[])];
   if(await run(async()=>{for(const[c,o]of A)await save(c,{...o,conf:'sim',pend:false})}))toast('Tudo confirmado.',async()=>{for(const[c,o]of A)await save(c,o)})};
 $('okAll').onclick=()=>okDay(sel);
@@ -409,7 +411,7 @@ $('days').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};$
 $('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,o=(k==='events'?evs:steps).find(x=>x.id===b.dataset.id);
   if(a==='all')return okDay(b.dataset.day,true);
   if(a==='delc'){const c=chg.find(x=>x.id===b.dataset.id);if(c&&await run(()=>db.doc('changes/'+c.id).delete()))toast('Mudança apagada.',()=>save('changes',c));return}
-  if(!o)return;if(a==='go')return go(o.date);if(a==='edit')return open(k,o);if(a==='kid')return open(k,o,null,true);if(a==='see'){opened.add(o.id);return nav('eventos')}if(a==='best')return best(o);
+  if(!o)return;if(a==='go')return go(o.date);if(a==='edit')return abrir(k,o);if(a==='kid')return abrir(k,o,null,true);if(a==='see'){opened.add(o.id);return nav('eventos')}if(a==='best')return best(o);
   b.disabled=true;
   if(a==='part')await run(()=>save(k,{...o,parts:parts(o).map((x,i)=>i===+b.dataset.n?{t:x.t,d:!x.d}:x)}));
   if(a==='done')await run(()=>save(k,{...o,done:!o.done}));
@@ -551,7 +553,7 @@ setInterval(()=>{if(!document.hidden)tick()},30000);document.addEventListener('v
 const FL=['fS','fM','bX','fT','fH','fO','fP','fN','fD','cD','cH','cR','c1','c2','c3','tD','tT','r1','r2','r3'];
 try{self.speechSynthesis?.getVoices()}catch{}
 function boot(s){if(s?.sel){sel=s.sel;edit=!!s.edit;prop=s.prop||null;rd=!!s.rd;for(const i of FL)if(s.f?.[i])$(i).value=s.f[i];if(rd)setc(s.rc||'')}
-  route();if(prop)pr();if(s?.dlg){const f=s.f;open(s.dlg.kind,s.dlg.id?{id:s.dlg.id,date:s.dlg.date}:null,{title:f.fT,time:f.fH,approx:s.fa,desc:f.fO,ptext:f.fP,note:f.fN,date:f.fD,icon:s.ic,conf:s.cv,show:f.fS,model:f.fM},s.dlg.kid)}if(s?.bd)best({id:s.bd,title:s.bt},s.f.bX);load()}
+  route();if(prop)pr();if(s?.dlg){const f=s.f;abrir(s.dlg.kind,s.dlg.id?{id:s.dlg.id,date:s.dlg.date}:null,{title:f.fT,time:f.fH,approx:s.fa,desc:f.fO,ptext:f.fP,note:f.fN,date:f.fD,icon:s.ic,conf:s.cv,show:f.fS,model:f.fM},s.dlg.kid)}if(s?.bd)best({id:s.bd,title:s.bt},s.f.bX);load()}
 async function load(){const use=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
   use('sample').then(x=>ai=x||null);use('dictation').then(micro).catch(()=>{});use('tts').then(voz).catch(()=>{});
   const slow=setTimeout(()=>say(steps.length?'Mostrando a última versão guardada neste aparelho.':'Está demorando para abrir. Feche e abra de novo.'),10000);
